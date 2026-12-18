@@ -3,6 +3,7 @@ import numpy as np
 from tqdm import tqdm
 from torch.nn.utils import parameters_to_vector as flatten
 from torch.nn.utils import vector_to_parameters as assign
+from torch.nn.utils import clip_grad_norm_  # Modified on 18.11.26
 from .torch_utils import *
 import matplotlib as mpl
 mpl.use('Agg')  # No display
@@ -215,6 +216,10 @@ def value_step(all_states, returns, advantages, not_dones, net,
 
             # From now on, params.SHARE_WEIGHTS must be False
             val_loss.backward()
+            # ----- Modified on 18.11.26 ----------
+            if params.CLIP_GRAD_NORM > 0:
+                clip_grad_norm_(net.parameters(), params.CLIP_GRAD_NORM)
+            # -------------------------------------
             val_opt.step()
         if should_tqdm:
             if test_saps is not None: 
