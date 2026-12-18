@@ -24,3 +24,23 @@ with the ``cox`` python library.
 
 See the ``MuJoCo.json`` file for a full list of adjustable parameters.
 
+
+## Reproduction
+
+The following procedure outlines the local setup required to reproduce the original study. Because legacy versions of the cox Python package have compatibility issues with native Windows environments, replication on machines might require a Linux environment (such as the Windows Subsystem for Linux).
+
+* Clone original GitHub repository
+* Install Linux Subsystem
+* Install python packages and MuJoCo
+* Conduct Experiments
+  * Generate configuration files for a specific task using a specific algorithm, e.g.:
+    ```bash
+    cd configs
+    python humanoid_trpo_plus.py
+    ```
+  * Reorganise directory structure
+  * Run experiments with generated configurations, e.g.:
+    ```bash
+    cd ..
+    python run_agents.py results/trpo_plus_humanoid/agents_config
+    ```
